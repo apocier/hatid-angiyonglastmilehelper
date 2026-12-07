@@ -1,4 +1,11 @@
-function RouteCard({ route, commuterType, isSaved, onToggleSave }) {
+function RouteCard({
+  route,
+  commuterType,
+  isSaved,
+  onToggleSave,
+  onStartRoute,
+  startLabel = "Start Route",
+}) {
   const { id, name, via, category, waitTime, baseFare, status, icon } = route;
 
   const hasDiscount = commuterType === "student" || commuterType === "senior";
@@ -52,17 +59,26 @@ function RouteCard({ route, commuterType, isSaved, onToggleSave }) {
         </div>
       </div>
 
-      <button
-        type="button"
-        onClick={() => onToggleSave(id)}
-        className={`shrink-0 rounded-xl border px-2.5 py-1.5 text-xs font-bold ${
-          isSaved
-            ? "border-hatid bg-hatid text-white"
-            : "border-slate-200 bg-slate-50 text-slate-600 hover:border-hatid hover:text-hatid"
-        }`}
-      >
-        {isSaved ? "★ Saved" : "☆ Save"}
-      </button>
+      <div className="flex shrink-0 flex-col gap-1.5">
+        <button
+          type="button"
+          onClick={() => onStartRoute(route)}
+          className="rounded-xl bg-hatid px-2.5 py-1.5 text-xs font-bold text-white hover:bg-hatid-dark"
+        >
+          {startLabel}
+        </button>
+        <button
+          type="button"
+          onClick={() => onToggleSave(id)}
+          className={`rounded-xl border px-2.5 py-1.5 text-xs font-bold ${
+            isSaved
+              ? "border-hatid bg-hatid text-white"
+              : "border-slate-200 bg-slate-50 text-slate-600 hover:border-hatid hover:text-hatid"
+          }`}
+        >
+          {isSaved ? "★ Saved" : "☆ Save"}
+        </button>
+      </div>
     </div>
   );
 }

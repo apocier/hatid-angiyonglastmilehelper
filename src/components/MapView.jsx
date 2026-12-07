@@ -1,8 +1,20 @@
 import { useEffect, useRef, useState } from "react";
 import L from "leaflet";
 import "leaflet/dist/leaflet.css";
+import markerIconUrl from "leaflet/dist/images/marker-icon.png";
+import markerIconRetinaUrl from "leaflet/dist/images/marker-icon-2x.png";
+import markerShadowUrl from "leaflet/dist/images/marker-shadow.png";
 
 const LITEX_MARKET = [14.7002482, 121.0875523];
+const MAP_MARKER_ICON = L.icon({
+  iconUrl: markerIconUrl,
+  iconRetinaUrl: markerIconRetinaUrl,
+  shadowUrl: markerShadowUrl,
+  iconSize: [25, 41],
+  iconAnchor: [12, 41],
+  popupAnchor: [1, -34],
+  shadowSize: [41, 41],
+});
 const SAMPLE_FLOOD_ZONE = [
   [14.7017, 121.0858],
   [14.702, 121.0885],
@@ -27,7 +39,7 @@ function MapView({ activeCategory, onCopyShareLink }) {
         '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
     }).addTo(map);
 
-    L.marker(LITEX_MARKET)
+    L.marker(LITEX_MARKET, { icon: MAP_MARKER_ICON })
       .addTo(map)
       .bindPopup("Litex Market");
 
@@ -50,6 +62,29 @@ function MapView({ activeCategory, onCopyShareLink }) {
     };
   }, []);
 
+  function showUserLocation(location, centerMap = false) {
+    const map = mapRef.current;
+    if (!map) return;
+
+    if (userMarkerRef.current) {
+      userMarkerRef.current.setLatLng(location);
+    } else {
+      userMarkerRef.current = L.circleMarker(location, {
+        radius: 8,
+        color: "#ffffff",
+        weight: 3,
+        fillColor: "#041e57",
+        fillOpacity: 1,
+      })
+        .addTo(map)
+        .bindPopup("Your device location");
+    }
+
+    if (centerMap) {
+      map.setView(location, 16);
+    }
+  }
+
   function locateMe() {
     if (!navigator.geolocation) {
       setLocationStatus("This browser does not support device location.");
@@ -59,25 +94,7 @@ function MapView({ activeCategory, onCopyShareLink }) {
     setLocationStatus("Requesting your location…");
     navigator.geolocation.getCurrentPosition(
       ({ coords }) => {
-        const location = [coords.latitude, coords.longitude];
-        const map = mapRef.current;
-        if (!map) return;
-
-        if (userMarkerRef.current) {
-          userMarkerRef.current.setLatLng(location);
-        } else {
-          userMarkerRef.current = L.circleMarker(location, {
-            radius: 8,
-            color: "#ffffff",
-            weight: 3,
-            fillColor: "#2563eb",
-            fillOpacity: 1,
-          })
-            .addTo(map)
-            .bindPopup("Your device location");
-        }
-
-        map.setView(location, 16);
+        showUserLocation([coords.latitude, coords.longitude], true);
         setLocationStatus("Your location is shown on this map.");
       },
       (error) => {

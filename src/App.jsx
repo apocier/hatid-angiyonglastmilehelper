@@ -4,6 +4,7 @@ import SplashScreen from "./components/SplashScreen";
 import LoginScreen from "./components/LoginScreen";
 import Navbar from "./components/Navbar";
 import RouteCard from "./components/RouteCard";
+import LiveTracker from "./components/LiveTracker";
 import AddRouteForm from "./components/AddRouteForm";
 import MapView from "./components/MapView";
 import ProfileModal from "./components/ProfileModal";
@@ -19,6 +20,7 @@ function App() {
   const [activeCategory, setActiveCategory] = useState("All");
   const [savedIds, setSavedIds] = useState([1]);
   const [showSavedOnly, setShowSavedOnly] = useState(false);
+  const [selectedRoute, setSelectedRoute] = useState(null);
 
   // Mobile bottom sheet toggle
   const [drawerMinimized, setDrawerMinimized] = useState(false);
@@ -53,6 +55,7 @@ function App() {
   }
 
   function handleLogout() {
+    setSelectedRoute(null);
     setScreen("login");
   }
 
@@ -67,6 +70,10 @@ function App() {
   function handleAddRoute(newRoute) {
     setRoutes([newRoute, ...routes]);
     showToast('Added "' + newRoute.name + '" to routes!');
+  }
+
+  function handleStartRoute(route) {
+    setSelectedRoute(route);
   }
 
   function handleCopyShareLink() {
@@ -99,7 +106,10 @@ function App() {
     <div className="flex h-screen flex-col overflow-hidden bg-slate-100">
       <Navbar
         activeCategory={activeCategory}
-        onSelectCategory={setActiveCategory}
+        onSelectCategory={(category) => {
+          setSelectedRoute(null);
+          setActiveCategory(category);
+        }}
         onOpenProfile={() => setProfileOpen(true)}
         onOpenFareMatrix={() => setFareOpen(true)}
         onLogout={handleLogout}
@@ -107,6 +117,14 @@ function App() {
         commuterAvatar={commuterAvatar}
       />
 
+      {selectedRoute ? (
+        <LiveTracker
+          route={selectedRoute}
+          commuterName={commuterName}
+          commuterAvatar={commuterAvatar}
+          onBack={() => setSelectedRoute(null)}
+        />
+      ) : (
       <div className="relative flex flex-1 overflow-hidden">
         {/* Control Panel / Mobile Bottom Sheet */}
         <aside
@@ -163,7 +181,7 @@ function App() {
                 type="text"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder="Saan ka papunta? (Search terminal or route...)"
+                placeholder="Saan ka papunta? (Search place or route...)"
                 className="w-full rounded-2xl border border-slate-200 bg-slate-50 py-2.5 pl-9 pr-8 text-sm text-slate-800 focus:border-hatid focus:bg-white focus:outline-none"
               />
               {searchQuery !== "" && (
@@ -246,6 +264,8 @@ function App() {
                       commuterType={commuterType}
                       isSaved={savedIds.includes(route.id)}
                       onToggleSave={handleToggleSave}
+                      onStartRoute={handleStartRoute}
+                      startLabel={searchQuery.trim() === "" ? "Start Route" : "Start Trip"}
                     />
                   ))}
                 </div>
@@ -264,6 +284,7 @@ function App() {
           />
         </main>
       </div>
+      )}
 
       <ProfileModal
         isOpen={profileOpen}
