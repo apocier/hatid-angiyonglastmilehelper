@@ -73,7 +73,7 @@ function App() {
     if (navigator.clipboard) {
       navigator.clipboard.writeText(window.location.href);
     }
-    showToast("Live tracking link copied!");
+    showToast("Map link copied!");
   }
 
   if (screen === "splash") {
