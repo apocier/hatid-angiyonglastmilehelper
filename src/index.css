@@ -1,0 +1,7 @@
+@import "tailwindcss";
+
+@theme {
+  --color-hatid: #0f4c5c;
+  --color-hatid-dark: #0a3540;
+  --color-hatid-orange: #fb8b24;
+}
