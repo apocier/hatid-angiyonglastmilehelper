@@ -15,14 +15,14 @@ function FareModal({ isOpen, onClose, commuterType }) {
 
   const hasDiscount = commuterType === "student" || commuterType === "senior";
 
-  // Jeepney (first 4 km) & Bus (first 5 km) fare calculation
+  // figuring out jeepney (first 4 km) and bus (first 5 km) fares
   function calculateRoadFare(item) {
     const extraKm = distanceKm > item.baseKm ? distanceKm - item.baseKm : 0;
     const total = item.regular + extraKm * item.succeeding;
     return hasDiscount ? (total * 0.8).toFixed(2) : total.toFixed(2);
   }
 
-  // Station-to-station Rail fare lookup (MRT-3, LRT-1, LRT-2)
+  // looking up the rail fare between stations for mrt-3, lrt-1, or lrt-2
   function handleLineChange(lineName) {
     setSelectedLine(lineName);
     setOriginIndex(0);
@@ -31,7 +31,7 @@ function FareModal({ isOpen, onClose, commuterType }) {
 
   const currentLine = RAIL_LINES[selectedLine];
   const baseRailFare = currentLine.fares[originIndex][destIndex];
-  // 50% discount for Students, Senior Citizens, and PWDs on MRT-3 / LRT-1 / LRT-2
+  // students, seniors, and pwd folks get 50% off mrt-3/lrt-1/lrt-2, and 20% off jeep/bus
   const finalRailFare = hasDiscount
     ? (baseRailFare * 0.5).toFixed(2)
     : baseRailFare.toFixed(2);
@@ -60,7 +60,7 @@ function FareModal({ isOpen, onClose, commuterType }) {
           </button>
         </div>
 
-        {/* Switch between Jeep/Bus and MRT/LRT */}
+        {/* let folks switch between jeep/bus and mrt/lrt */}
         <div className="mb-4 grid grid-cols-2 gap-2 rounded-2xl bg-slate-100 p-1">
           <button
             type="button"
@@ -140,7 +140,7 @@ function FareModal({ isOpen, onClose, commuterType }) {
           </div>
         ) : (
           <div className="space-y-4">
-            {/* Train Line Selector */}
+            {/* train line picker */}
             <div className="flex gap-2">
               {Object.keys(RAIL_LINES).map((lineKey) => (
                 <button

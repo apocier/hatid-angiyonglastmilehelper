@@ -11,7 +11,7 @@ function RouteCard({
   const hasDiscount = commuterType === "student" || commuterType === "senior";
   const isTrain = category === "Train";
 
-  // 50% discount for Students/Seniors/PWDs on MRT-3/LRT-1/LRT-2, 20% for Jeep/Bus
+  // students, seniors, and pwd folks get 50% off mrt-3/lrt-1/lrt-2, and 20% off jeep/bus
   const discountRate = isTrain ? 0.5 : 0.2;
   const finalFare = hasDiscount
     ? (baseFare * (1 - discountRate)).toFixed(2)

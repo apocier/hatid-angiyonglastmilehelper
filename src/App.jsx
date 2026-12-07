@@ -11,10 +11,10 @@ import ProfileModal from "./components/ProfileModal";
 import FareModal from "./components/FareModal";
 
 function App() {
-  // Screen navigation: 'splash' -> 'login' -> 'dashboard'
+  // splash -> login -> dashboard, that is the screen flow
   const [screen, setScreen] = useState("splash");
 
-  // Dashboard route and filter states
+  // route stuff and filters for the dashboard
   const [routes, setRoutes] = useState(INITIAL_ROUTES);
   const [searchQuery, setSearchQuery] = useState("");
   const [activeCategory, setActiveCategory] = useState("All");
@@ -22,16 +22,16 @@ function App() {
   const [showSavedOnly, setShowSavedOnly] = useState(false);
   const [selectedRoute, setSelectedRoute] = useState(null);
 
-  // Mobile bottom sheet toggle
+  // controls whether the mobile bottom sheet is tucked away
   const [drawerMinimized, setDrawerMinimized] = useState(false);
 
-  // User profile states (Sample student is Juan)
+  // commuter profile stuff (juan is the sample student)
   const [commuterName, setCommuterName] = useState("Juan");
   const [commuterContact, setCommuterContact] = useState("0917-123-4567");
   const [commuterType, setCommuterType] = useState("student");
   const [commuterAvatar, setCommuterAvatar] = useState("🧑‍🎓");
 
-  // Modals and notification toast
+  // modals and the little toast notification
   const [profileOpen, setProfileOpen] = useState(false);
   const [fareOpen, setFareOpen] = useState(false);
   const [toastMessage, setToastMessage] = useState("");
@@ -126,7 +126,7 @@ function App() {
         />
       ) : (
       <div className="relative flex flex-1 overflow-hidden">
-        {/* Control Panel / Mobile Bottom Sheet */}
+        {/* the control panel / mobile bottom sheet */}
         <aside
           className={`fixed inset-x-0 bottom-0 z-30 flex flex-col rounded-t-3xl bg-white shadow-2xl transition-transform duration-300 lg:static lg:z-10 lg:h-full lg:w-[400px] lg:shrink-0 lg:translate-y-0 lg:rounded-none lg:border-r lg:border-slate-200 lg:shadow-none ${
             drawerMinimized
@@ -276,7 +276,7 @@ function App() {
           </div>
         </aside>
 
-        {/* Interactive Map View */}
+        {/* the interactive map view */}
         <main className="h-full flex-1">
           <MapView
             activeCategory={activeCategory}
